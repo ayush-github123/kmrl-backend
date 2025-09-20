@@ -67,6 +67,10 @@ ROOT_URLCONF = 'kmrl_backend.urls'
 
 CORS_ALLOW_ALL_ORIGINS = True
 
+ALLOWED_HOSTS = [
+    "kmrl-backend-qjvw.onrender.com",
+]
+
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
