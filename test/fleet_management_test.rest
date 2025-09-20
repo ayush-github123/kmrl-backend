@@ -1,0 +1,691 @@
+#fleet_management_test.rest
+@baseUrl = http://localhost:8000/api/v1/fleet_management
+@contentType = application/json
+
+# Authentication token - replace with actual token
+@authToken = Token 798f255faaf34989db1df016b858eba94dd45a62
+
+###
+
+### 1. TRAINSET TYPE ENDPOINTS ###
+
+# Get all trainset types
+GET {{baseUrl}}/trainset-types/
+Authorization: {{authToken}}
+
+###
+
+# Create new trainset type
+POST {{baseUrl}}/trainset-types/
+Authorization: {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "name": "Standard Metro",
+  "code": "STD-4C",
+  "description": "Standard 4-car metro trainset",
+  "car_count": 4,
+  "specifications": {
+    "max_speed": 80,
+    "passenger_capacity": 1200,
+    "power_supply": "750V DC"
+  }
+}
+
+###
+
+# Get specific trainset type
+GET {{baseUrl}}/trainset-types/1a9ad4cd-2a54-496e-8f93-c734eba3d41f/
+Authorization: {{authToken}}
+
+###
+
+# Update trainset type
+PUT {{baseUrl}}/trainset-types/1a9ad4cd-2a54-496e-8f93-c734eba3d41f/
+Authorization: {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "name": "Standard Metro Updated",
+  "code": "STD-4C",
+  "description": "Updated standard 4-car metro trainset",
+  "car_count": 4,
+  "specifications": {
+    "max_speed": 85,
+    "passenger_capacity": 1300,
+    "power_supply": "750V DC",
+    "air_conditioning": true
+  }
+}
+
+###
+
+# Delete trainset type
+DELETE {{baseUrl}}/trainset-types/1a9ad4cd-2a54-496e-8f93-c734eba3d41f/
+Authorization: {{authToken}}
+
+###
+
+### 2. TRAINSET ENDPOINTS ###
+
+# Get all trainsets with filters
+GET {{baseUrl}}/trainsets/?service_status=IN_SERVICE&available_only=true
+Authorization: {{authToken}}
+
+###
+
+# Get trainsets with pagination
+GET {{baseUrl}}/trainsets/?page=1&page_size=10
+Authorization: {{authToken}}
+
+###
+
+# Search trainsets
+GET {{baseUrl}}/trainsets/?search=T001
+Authorization: {{authToken}}
+
+###
+
+# Filter trainsets by mileage range
+GET {{baseUrl}}/trainsets/?min_mileage=10000&max_mileage=50000
+Authorization: {{authToken}}
+
+###
+
+# Get trainsets due for maintenance
+GET {{baseUrl}}/trainsets/?maintenance_due=true
+Authorization: {{authToken}}
+
+###
+
+# Create new trainset
+POST {{baseUrl}}/trainsets/
+Authorization: {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "trainset_number": "KMRL-001",
+  "trainset_type": "abaf335d-e0f9-48d7-9acb-7b5827d5567a",
+  "manufacturer": "Alstom",
+  "manufacturing_year": 2023,
+  "manufacturing_date": "2023-06-15",
+  "commissioning_date": "2023-08-01",
+  "service_status": "STANDBY",
+  "total_mileage": "15000.50",
+  "monthly_mileage": "2500.75",
+  "service_availability": 98.5,
+  "punctuality_score": 99.2,
+  "is_revenue_service_ready": true,
+  "has_active_branding": false,
+  "priority_level": 1,
+  "next_scheduled_maintenance": "2024-12-15"
+}
+
+###
+
+# Get all trainsets
+GET {{baseUrl}}/trainsets/
+Authorization: {{authToken}}
+
+
+
+###
+
+# Get specific trainset with full details
+GET {{baseUrl}}/trainsets/31fabb41-ab2d-4ea5-a617-cd256c764dab/
+Authorization: {{authToken}}
+
+###
+
+# Update trainset
+PATCH {{baseUrl}}/trainsets/1/
+Authorization: {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "service_status": "IN_SERVICE",
+  "service_availability": 99.1,
+  "punctuality_score": 99.5
+}
+
+###
+
+# Update trainset mileage
+POST {{baseUrl}}/trainsets/1/update_mileage/
+Authorization: {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "distance": "125.50"
+}
+
+###
+
+# Update trainset service status
+POST {{baseUrl}}/trainsets/1/update_service_status/
+Authorization: {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "service_status": "MAINTENANCE",
+  "reason": "Scheduled maintenance due"
+}
+
+###
+
+# Get fleet overview statistics
+GET {{baseUrl}}/trainsets/fleet_overview/
+Authorization: {{authToken}}
+
+###
+
+# Get trainsets available for service
+GET {{baseUrl}}/trainsets/available_for_service/
+Authorization: {{authToken}}
+
+###
+
+# Get trainsets due for maintenance (within 7 days)
+GET {{baseUrl}}/trainsets/maintenance_due/
+Authorization: {{authToken}}
+
+###
+
+# Get trainsets due for maintenance (within 14 days)
+GET {{baseUrl}}/trainsets/maintenance_due/?days=14
+Authorization: {{authToken}}
+
+###
+
+### 3. CAR ENDPOINTS ###
+
+# Get all cars
+GET {{baseUrl}}/cars/
+Authorization: {{authToken}}
+
+###
+
+# Filter cars by trainset
+GET {{baseUrl}}/cars/?trainset=1
+Authorization: {{authToken}}
+
+###
+
+# Filter cars by type
+GET {{baseUrl}}/cars/?car_type=DM
+Authorization: {{authToken}}
+
+###
+
+# Create new car
+POST {{baseUrl}}/cars/
+Authorization: {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "trainset": "07f9a7b1-a277-4e9b-9ee5-659a2843753e",
+  "car_number": "KMRL-001-C1",
+  "car_type": "DM",
+  "position": 1,
+  "manufacturer": "Alstom",
+  "manufacturing_date": "2023-06-15",
+  "serial_number": "ALM-2023-001",
+  "tare_weight": "32.5",
+  "gross_weight": "45.8",
+  "passenger_capacity": 300
+}
+
+###
+
+# Get specific car
+GET {{baseUrl}}/cars/68f92bfc-779f-4505-b4de-c1c9fdf8223e/
+Authorization: {{authToken}}
+
+###
+
+# Update car
+PATCH {{baseUrl}}/cars/1/
+Authorization: {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "passenger_capacity": 310,
+  "tare_weight": "32.8"
+}
+
+###
+
+### 4. COMPONENT TYPE ENDPOINTS ###
+
+# Get all component types
+GET {{baseUrl}}/component-types/
+Authorization: {{authToken}}
+
+###
+
+# Filter component types by category
+GET {{baseUrl}}/component-types/?category=HVAC
+Authorization: {{authToken}}
+
+###
+
+# Filter critical components only
+GET {{baseUrl}}/component-types/?critical_component=true
+Authorization: {{authToken}}
+
+###
+
+# Create new component type
+POST {{baseUrl}}/component-types/
+Authorization: {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "name": "Air Conditioning Unit",
+  "code": "HVAC-01",
+  "category": "HVAC",
+  "description": "Main air conditioning unit for passenger comfort",
+  "maintenance_interval_km": 15000,
+  "maintenance_interval_days": 90,
+  "critical_component": true
+}
+
+###
+
+# Get specific component type
+GET {{baseUrl}}/component-types/738f0074-0e3e-427f-8065-4336c951b2a7/
+Authorization: {{authToken}}
+
+###
+
+### 5. COMPONENT ENDPOINTS ###
+
+# Get all components
+GET {{baseUrl}}/components/
+Authorization: {{authToken}}
+
+###
+
+# Filter components by trainset
+GET {{baseUrl}}/components/?trainset=1
+Authorization: {{authToken}}
+
+###
+
+# Filter components by health status
+GET {{baseUrl}}/components/?health_status=POOR&health_status=CRITICAL
+Authorization: {{authToken}}
+
+###
+
+# Filter critical components only
+GET {{baseUrl}}/components/?critical_only=true
+Authorization: {{authToken}}
+
+###
+
+# Filter components due for maintenance
+GET {{baseUrl}}/components/?maintenance_due=true
+Authorization: {{authToken}}
+
+###
+
+# Filter by health score range
+GET {{baseUrl}}/components/?min_health_score=60
+Authorization: {{authToken}}
+
+###
+
+# Create new component
+POST {{baseUrl}}/components/
+Authorization: {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "trainset": "07f9a7b1-a277-4e9b-9ee5-659a2843753e",
+  "car": "68f92bfc-779f-4505-b4de-c1c9fdf8223e",
+  "component_type": "8610a2ee-3c54-4b33-a457-1b488d6f4146",
+  "component_id": "KMRL-001-HVAC-01",
+  "serial_number": "HVAC-2023-001",
+  "part_number": "ALM-HVAC-STD",
+  "installation_date": "2023-08-01",
+  "installation_mileage": "0.00",
+  "health_status": "EXCELLENT",
+  "health_score": 100.0,
+  "next_inspection_due": "2024-11-01",
+  "operating_hours": "0.00",
+  "cycles_completed": 0,
+  "valid_from": "2023-08-01",
+  "valid_until": "2033-08-01"
+}
+
+###
+
+# Get specific component
+GET {{baseUrl}}/components/1/
+Authorization: {{authToken}}
+
+###
+
+# Update component health
+POST {{baseUrl}}/components/1/update_health/
+Authorization: {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "health_status": "GOOD",
+  "health_score": 82.5,
+  "next_inspection_due": "2024-12-01",
+  "inspection_notes": "Minor wear observed, but within acceptable limits"
+}
+
+###
+
+# Get critical components with poor health
+GET {{baseUrl}}/components/critical_components/
+Authorization: {{authToken}}
+
+###
+
+# Get components due for maintenance
+GET {{baseUrl}}/components/maintenance_due_components/
+Authorization: {{authToken}}
+
+###
+
+### 6. MILEAGE LOG ENDPOINTS ###
+
+# Get all mileage logs
+GET {{baseUrl}}/mileage-logs/
+Authorization: {{authToken}}
+
+###
+
+# Filter mileage logs by trainset
+GET {{baseUrl}}/mileage-logs/?trainset=1
+Authorization: {{authToken}}
+
+###
+
+# Filter mileage logs by date range
+GET {{baseUrl}}/mileage-logs/?start_date=2024-01-01&end_date=2024-01-31
+Authorization: {{authToken}}
+
+###
+
+# Create new mileage log
+POST {{baseUrl}}/mileage-logs/
+Authorization: {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "trainset": "07f9a7b1-a277-4e9b-9ee5-659a2843753e",
+  "date": "2024-01-15",
+  "starting_mileage": "15000.50",
+  "ending_mileage": "15125.75",
+  "service_hours": "8.5",
+  "route_assignments": ["Blue Line", "Red Line Extension"]
+}
+
+###
+
+# Get specific mileage log
+GET {{baseUrl}}/mileage-logs/c59a7ed8-62e8-427e-be51-29d06e269bb2/
+Authorization: {{authToken}}
+
+###
+
+# Update mileage log
+PATCH {{baseUrl}}/mileage-logs/1/
+Authorization: {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "service_hours": "9.0",
+  "route_assignments": ["Blue Line", "Red Line Extension", "Express Service"]
+}
+
+###
+
+### 7. PERFORMANCE METRICS ENDPOINTS ###
+
+# Get all performance metrics
+GET {{baseUrl}}/performance-metrics/
+Authorization: {{authToken}}
+
+###
+
+# Filter performance metrics by trainset
+GET {{baseUrl}}/performance-metrics/?trainset=1
+Authorization: {{authToken}}
+
+###
+
+# Filter by date range
+GET {{baseUrl}}/performance-metrics/?start_date=2024-01-01&end_date=2024-01-31
+Authorization: {{authToken}}
+
+###
+
+# Filter by performance thresholds
+GET {{baseUrl}}/performance-metrics/?min_on_time_performance=95&min_service_availability=98
+Authorization: {{authToken}}
+
+###
+
+# Create new performance metrics
+POST {{baseUrl}}/performance-metrics/
+Authorization: {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "trainset": "07f9a7b1-a277-4e9b-9ee5-659a2843753e",
+  "date": "2024-01-15",
+  "on_time_performance": 98.5,
+  "service_availability": 99.2,
+  "mean_distance_between_failures": "12500.00",
+  "energy_consumption_kwh": "850.75",
+  "energy_per_km": "6.8000",
+  "passenger_count": 15420,
+  "passenger_km": "1928500.00",
+  "unscheduled_maintenance_events": 0,
+  "maintenance_cost": "0.00"
+}
+
+###
+
+# Get fleet performance summary (last 30 days)
+GET {{baseUrl}}/performance-metrics/fleet_performance_summary/
+Authorization: {{authToken}}
+
+###
+
+# Get fleet performance summary (last 7 days)
+GET {{baseUrl}}/performance-metrics/fleet_performance_summary/?days=7
+Authorization: {{authToken}}
+
+###
+
+# Get performance trends (last 90 days)
+GET {{baseUrl}}/performance-metrics/performance_trends/
+Authorization: {{authToken}}
+
+###
+
+# Get performance trends (last 30 days)
+GET {{baseUrl}}/performance-metrics/performance_trends/?days=30
+Authorization: {{authToken}}
+
+###
+
+### 8. ADVANCED FILTERING TESTS ###
+
+# Complex trainset filtering
+GET {{baseUrl}}/trainsets/?service_status=IN_SERVICE&service_status=STANDBY&min_mileage=5000&current_depot=1&is_revenue_service_ready=true&ordering=-total_mileage
+Authorization: {{authToken}}
+
+###
+
+# Component health filtering with search
+GET {{baseUrl}}/components/?health_status=POOR&health_status=CRITICAL&critical_only=true&search=HVAC&ordering=health_score
+Authorization: {{authToken}}
+
+###
+
+# Performance metrics with multiple filters
+GET {{baseUrl}}/performance-metrics/?start_date=2024-01-01&min_on_time_performance=95&max_maintenance_events=2&ordering=-date
+Authorization: {{authToken}}
+
+###
+
+### 9. ERROR TESTING ###
+
+# Test invalid trainset creation (missing required fields)
+POST {{baseUrl}}/trainsets/
+Authorization: {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "trainset_number": "",
+  "service_availability": 150
+}
+
+###
+
+# Test invalid mileage update (negative distance)
+POST {{baseUrl}}/trainsets/1/update_mileage/
+Authorization: {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "distance": "-50.0"
+}
+
+###
+
+# Test invalid health score update
+POST {{baseUrl}}/components/1/update_health/
+Authorization: {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "health_status": "INVALID_STATUS",
+  "health_score": 150.0
+}
+
+###
+
+# Test unauthorized access (remove/modify token)
+GET {{baseUrl}}/trainsets/
+Authorization: Bearer invalid_token
+
+###
+
+### 10. BULK OPERATIONS TESTING ###
+
+# Create multiple mileage logs
+POST {{baseUrl}}/mileage-logs/
+Authorization: {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "trainset": 1,
+  "date": "2024-01-16",
+  "starting_mileage": "15125.75",
+  "ending_mileage": "15250.25",
+  "service_hours": "8.0",
+  "route_assignments": ["Blue Line"]
+}
+
+###
+
+POST {{baseUrl}}/mileage-logs/
+Authorization: {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "trainset": 1,
+  "date": "2024-01-17",
+  "starting_mileage": "15250.25",
+  "ending_mileage": "15375.50",
+  "service_hours": "7.5",
+  "route_assignments": ["Red Line Extension"]
+}
+
+###
+
+### 11. ANALYTICS ENDPOINTS ###
+
+# Get detailed fleet overview
+GET {{baseUrl}}/trainsets/fleet_overview/
+Authorization: {{authToken}}
+
+###
+
+# Get maintenance schedule
+GET {{baseUrl}}/trainsets/maintenance_due/?days=30
+Authorization: {{authToken}}
+
+###
+
+# Performance analysis
+GET {{baseUrl}}/performance-metrics/fleet_performance_summary/?days=90
+Authorization: {{authToken}}
+
+###
+
+# Trend analysis
+GET {{baseUrl}}/performance-metrics/performance_trends/?days=60
+Authorization: {{authToken}}
+
+###
+
+### 12. EXPORT/REPORTING TESTS ###
+
+# Export trainsets data (CSV format)
+GET {{baseUrl}}/trainsets/?format=json&page_size=100
+Authorization: {{authToken}}
+
+###
+
+# Export performance data for reporting
+GET {{baseUrl}}/performance-metrics/?start_date=2024-01-01&end_date=2024-01-31&format=json
+Authorization: {{authToken}}
+
+###
+
+### 13. REAL-TIME DATA SIMULATION ###
+
+# Simulate real-time component health update
+POST {{baseUrl}}/components/1/update_health/
+Authorization: {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "health_status": "FAIR",
+  "health_score": 75.5,
+  "inspection_notes": "Automated sensor reading - slight degradation detected"
+}
+
+###
+
+# Simulate mileage update from GPS/tracking system
+POST {{baseUrl}}/trainsets/1/update_mileage/
+Authorization: {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "distance": "42.3"
+}
+
+###
+
+# Simulate service status change
+POST {{baseUrl}}/trainsets/1/update_service_status/
+Authorization: {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "service_status": "IN_SERVICE",
+  "reason": "Maintenance completed, ready for service"
+}

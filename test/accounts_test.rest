@@ -1,0 +1,549 @@
+#accounts_test.rest
+### KMRL Train Induction System - Accounts App API Testing
+### Test file for all endpoints in the accounts app
+### Replace {{base_url}} with your actual server URL (e.g., http://localhost:8000/api/accounts)
+### Replace {{token}} with actual authentication token after login
+
+@base_url = http://127.0.0.1:8000/api/v1/accounts
+@token = 3ff9d6797f4c2b5da42170667b7b977cc97cf9e8
+
+###############################################################################
+# AUTHENTICATION ENDPOINTS
+###############################################################################
+
+### 1. User Login
+POST {{base_url}}/auth/login/
+Content-Type: application/json
+
+{
+  "email": "admin@gmail.com",
+  "password": "1234"
+}
+
+### 
+
+# 2. Get Auth Token (Alternative login method)
+POST {{base_url}}/auth/token/
+Content-Type: application/json
+
+{
+  "username": "admin@gmail.com",
+  "password": "1234"
+}
+
+### 3. User Logout
+POST {{base_url}}/auth/logout/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+### 4. Change Password
+POST {{base_url}}/auth/change-password/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+  "old_password": "ayush@1234",
+  "new_password": "1234",
+  "new_password_confirm": "1234"
+}
+
+### 5. Request Password Reset
+POST {{base_url}}/auth/reset-password-request/
+Content-Type: application/json
+
+{
+  "employee_id": "EMP001",
+  "email": "employee@kmrl.com"
+}
+
+###############################################################################
+# PROFILE MANAGEMENT ENDPOINTS
+###############################################################################
+
+### 6. Get User Profile
+GET {{base_url}}/profile/
+Authorization: Token {{token}}
+
+### 7. Update User Profile (Full Update)
+PUT {{base_url}}/profile/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+  "first_name": "John",
+  "last_name": "Doe",
+  "middle_name": "Kumar",
+  "phone_number": "+919876543210",
+  "alternate_phone": "+919876543211",
+  "receive_email_notifications": true,
+  "receive_sms_notifications": true,
+  "receive_whatsapp_notifications": false,
+  "notification_categories": ["maintenance", "safety", "operations"]
+}
+
+### 8. Partial Update User Profile
+PATCH {{base_url}}/profile/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+  "phone_number": "+919876543220",
+  "receive_whatsapp_notifications": true
+}
+
+### 9. Get User Preferences
+GET {{base_url}}/preferences/
+Authorization: Token {{token}}
+
+### 10. Update User Preferences (Full Update)
+PUT {{base_url}}/preferences/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+  "default_dashboard": "operations",
+  "dashboard_refresh_interval": 60,
+  "show_quick_stats": true,
+  "theme": "dark",
+  "language": "en",
+  "timezone": "Asia/Kolkata",
+  "date_format": "DD/MM/YYYY",
+  "time_format": "24h",
+  "default_depot_id": "DEPOT_001",
+  "favorite_trainsets": ["TS001", "TS002", "TS003"],
+  "quick_filters": {
+    "department": "rolling_stock",
+    "status": "active"
+  }
+}
+
+### 11. Partial Update User Preferences
+PATCH {{base_url}}/preferences/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+  "theme": "light",
+  "dashboard_refresh_interval": 30
+}
+
+###############################################################################
+# DASHBOARD ENDPOINTS
+###############################################################################
+
+### 12. Get Dashboard Statistics
+GET {{base_url}}/dashboard/stats/
+Authorization: Token {{token}}
+
+###############################################################################
+# DEPARTMENT MANAGEMENT ENDPOINTS
+###############################################################################
+
+### 13. List All Departments
+GET {{base_url}}/departments/
+Authorization: Token {{token}}
+
+### 14. List Departments with Filtering
+GET {{base_url}}/departments/?has_fitness_authority=true&search=rolling
+Authorization: Token {{token}}
+
+### 15. Get Department Details
+GET {{base_url}}/departments/1/
+Authorization: Token {{token}}
+
+### 16. Create New Department
+POST {{base_url}}/departments/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+  "name": "Test Department",
+  "code": "TEST_DEPT",
+  "description": "Test department for API testing",
+  "contact_email": "test@kmrl.com",
+  "contact_phone": "+919876543200",
+  "has_fitness_authority": false,
+  "can_approve_maintenance": true,
+  "priority_level": 2
+}
+
+### 17. Update Department (Full Update)
+PUT {{base_url}}/departments/1/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+  "name": "Rolling Stock Department",
+  "code": "ROLL_STOCK",
+  "description": "Manages train rolling stock operations and maintenance",
+  "contact_email": "rollingstock@kmrl.com",
+  "contact_phone": "+919876543201",
+  "has_fitness_authority": true,
+  "can_approve_maintenance": true,
+  "priority_level": 1
+}
+
+### 18. Partial Update Department
+PATCH {{base_url}}/departments/1/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+  "description": "Updated description for rolling stock department",
+  "priority_level": 1
+}
+
+### 19. Delete Department (Soft Delete)
+DELETE {{base_url}}/departments/1/
+Authorization: Token {{token}}
+
+###############################################################################
+# ROLE MANAGEMENT ENDPOINTS
+###############################################################################
+
+### 20. List All Roles
+GET {{base_url}}/roles/
+Authorization: Token {{token}}
+
+### 21. List Roles with Filtering
+GET {{base_url}}/roles/?department=1&role_type=SUPERVISOR&search=maintenance
+Authorization: Token {{token}}
+
+### 22. Get Role Details
+GET {{base_url}}/roles/1/
+Authorization: Token {{token}}
+
+### 23. Create New Role
+POST {{base_url}}/roles/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+  "name": "Test Supervisor",
+  "code": "TEST_SUP",
+  "role_type": "SUPERVISOR",
+  "description": "Test supervisor role for API testing",
+  "can_create_induction_plans": true,
+  "can_approve_induction_plans": true,
+  "can_override_decisions": false,
+  "can_manage_maintenance": true,
+  "can_issue_certificates": false,
+  "can_manage_branding": false,
+  "can_view_all_data": true,
+  "can_export_data": true,
+  "can_manage_users": false,
+  "can_configure_system": false
+}
+
+### 24. Update Role (Full Update)
+PUT {{base_url}}/roles/1/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+  "name": "Senior Supervisor",
+  "code": "SR_SUP",
+  "role_type": "SUPERVISOR",
+  "description": "Senior supervisor with extended permissions",
+  "department": 1,
+  "can_create_induction_plans": true,
+  "can_approve_induction_plans": true,
+  "can_override_decisions": true,
+  "can_manage_maintenance": true,
+  "can_issue_certificates": true,
+  "can_manage_branding": false,
+  "can_view_all_data": true,
+  "can_export_data": true,
+  "can_manage_users": true,
+  "can_configure_system": false
+}
+
+### 25. Partial Update Role
+PATCH {{base_url}}/roles/1/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+  "can_override_decisions": true,
+  "can_manage_users": true
+}
+
+### 26. Delete Role
+DELETE {{base_url}}/roles/1/
+Authorization: Token {{token}}
+
+###############################################################################
+# USER MANAGEMENT ENDPOINTS
+###############################################################################
+
+### 27. List All Users
+GET {{base_url}}/users/
+Authorization: Token {{token}}
+
+### 28. List Users with Filtering and Search
+GET {{base_url}}/users/?is_active=true&shift_type=DAY&search=john&ordering=first_name
+Authorization: Token {{token}}
+
+### 29. Get User Details
+GET {{base_url}}/users/f3b82934-1895-4b1f-8d4d-c3ff9ec584e7/
+Authorization: Token {{token}}
+
+### 30. Create New User
+POST {{base_url}}/users/
+Content-Type: application/json
+Authorization: Token {{token}}
+
+{
+  "employee_id": "EMP002",
+  "email": "user1@gmail.com",
+  "password": "ayush@1234",
+  "password_confirm": "ayush@1234",
+  "first_name": "Test",
+  "last_name": "User",
+  "middle_name": "Kumar",
+  "phone_number": "+919876543210",
+  "alternate_phone": "+919876543211",
+  "joining_date": "2024-01-15",
+  "designation": "Assistant Engineer",
+  "grade": "AE",
+  "shift_type": "DAY",
+  "receive_email_notifications": true,
+  "receive_sms_notifications": true,
+  "receive_whatsapp_notifications": false
+}
+
+### 31. Update User (Full Update)
+  PUT {{base_url}}/users/6cd2e908-15da-43b4-bf4e-a56dbb80dead/
+  Authorization: Token {{token}}
+  Content-Type: application/json
+
+  {
+    "first_name": "Updated",
+    "last_name": "User",
+    "middle_name": "Kumar",
+    "phone_number": "+919876543220",
+    "alternate_phone": "+919876543221",
+    "designation": "Senior Engineer",
+    "designation": "Senior Engineer",
+    "grade": "SE",
+    "shift_type": "ROTATING",
+    "is_active": true,
+    "receive_email_notifications": true,
+    "receive_sms_notifications": true,
+    "receive_whatsapp_notifications": true,
+    "notification_categories": ["maintenance", "safety"]
+  }
+
+### 32. Partial Update User
+PATCH {{base_url}}/users/1/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+  "designation": "Chief Engineer",
+  "grade": "CE",
+  "receive_whatsapp_notifications": true
+}
+
+### 33. Delete User (Soft Delete)
+DELETE {{base_url}}/users/1/
+Authorization: Token {{token}}
+
+### 34. Assign Role to User
+POST {{base_url}}/users/6cd2e908-15da-43b4-bf4e-a56dbb80dead/assign_role/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+  "role_id": "c09aaa94-e969-4bc8-be55-8099e6e65199",
+  "valid_until": "2025-12-31T23:59:59Z",
+  "assignment_reason": "Promoted to supervisor position"
+}
+
+### 35. Revoke Role from User
+POST {{base_url}}/users/1/revoke_role/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+  "role_id": 1
+}
+
+### 36. Reset User Password
+POST {{base_url}}/users/6cd2e908-15da-43b4-bf4e-a56dbb80dead/reset_password/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+### 37. Lock User Account
+POST {{base_url}}/users/6cd2e908-15da-43b4-bf4e-a56dbb80dead/lock_account/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+  "duration_minutes": 60,
+  "reason": "Security violation detected"
+}
+
+### 38. Unlock User Account
+POST {{base_url}}/users/1/unlock_account/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+###############################################################################
+# USER ACTIVITY MONITORING ENDPOINTS
+###############################################################################
+
+### 39. List All User Activities
+GET {{base_url}}/activities/
+Authorization: Token {{token}}
+
+### 40. List Activities with Filtering
+GET {{base_url}}/activities/?user=1&activity_type=LOGIN&affected_object_type=User&search=login
+Authorization: Token {{token}}
+
+### 41. Get Activity Details
+GET {{base_url}}/activities/1/
+Authorization: Token {{token}}
+
+###############################################################################
+# USER SESSION MONITORING ENDPOINTS
+###############################################################################
+
+### 42. List All User Sessions
+GET {{base_url}}/sessions/
+Authorization: Token {{token}}
+
+### 43. List Sessions with Filtering
+GET {{base_url}}/sessions/?user=1&is_active=true&ordering=-login_time
+Authorization: Token {{token}}
+
+### 44. Get Session Details
+GET {{base_url}}/sessions/1/
+Authorization: Token {{token}}
+
+###############################################################################
+# ERROR TESTING SCENARIOS
+###############################################################################
+
+### 45. Test Invalid Login
+POST {{base_url}}/auth/login/
+Content-Type: application/json
+
+{
+  "email": "invalid@kmrl.com",
+  "password": "wrongpassword"
+}
+
+### 46. Test Unauthorized Access
+GET {{base_url}}/users/
+# No Authorization header
+
+### 47. Test Invalid Token
+GET {{base_url}}/users/
+Authorization: Token invalid-token-here
+
+### 48. Test Missing Required Fields
+POST {{base_url}}/users/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+  "first_name": "Test"
+  # Missing required fields like employee_id, email, etc.
+}
+
+### 49. Test Duplicate Employee ID
+POST {{base_url}}/users/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+  "employee_id": "EMP001",  
+  "email": "duplicate.test@kmrl.com",
+  "password": "TempPassword123!",
+  "password_confirm": "TempPassword123!",
+  "first_name": "Duplicate",
+  "last_name": "User",
+  "department": 1,
+  "joining_date": "2024-01-15",
+  "designation": "Test Engineer"
+}
+
+### 50. Test Invalid Department ID
+POST {{base_url}}/users/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+  "employee_id": "EMP999",
+  "email": "invalid.dept@kmrl.com",
+  "password": "TempPassword123!",
+  "password_confirm": "TempPassword123!",
+  "first_name": "Test",
+  "last_name": "User",
+  "department": 999,  # Non-existent department
+  "joining_date": "2024-01-15",
+  "designation": "Test Engineer"
+}
+
+###############################################################################
+# PAGINATION TESTING
+###############################################################################
+
+### 51. Test Pagination - First Page
+GET {{base_url}}/users/?page=1&page_size=10
+Authorization: Token {{token}}
+
+### 52. Test Pagination - Second Page
+GET {{base_url}}/users/?page=2&page_size=10
+Authorization: Token {{token}}
+
+### 53. Test Large Page Size
+GET {{base_url}}/users/?page_size=100
+Authorization: Token {{token}}
+
+###############################################################################
+# COMPLEX FILTERING TESTS
+###############################################################################
+
+### 54. Multiple Filters Combined
+GET {{base_url}}/users/?department=1&is_active=true&shift_type=DAY&ordering=first_name,last_name&search=engineer
+Authorization: Token {{token}}
+
+### 55. Date Range Filtering (if supported)
+GET {{base_url}}/activities/?created_at__gte=2024-01-01&created_at__lte=2024-12-31
+Authorization: Token {{token}}
+
+### 56. Role-based Filtering
+GET {{base_url}}/roles/?department=1&role_type=SUPERVISOR&can_approve_induction_plans=true
+Authorization: Token {{token}}
+
+###############################################################################
+# BULK OPERATIONS (if implemented)
+###############################################################################
+
+### 57. Test Rate Limiting (Multiple rapid requests)
+### Execute this multiple times rapidly to test throttling
+POST {{base_url}}/auth/login/
+Content-Type: application/json
+
+{
+  "email": "test@kmrl.com",
+  "password": "wrongpassword"
+}
+
+###############################################################################
+# NOTES FOR TESTING
+###############################################################################
+
+# 1. Replace {{base_url}} with your actual API base URL
+# 2. Replace {{token}} with actual authentication token after successful login
+# 3. Update user IDs, department IDs, role IDs based on your test data
+# 4. Some endpoints require specific permissions - test with different user roles
+# 5. Test both success and error scenarios for comprehensive coverage
+# 6. Monitor server logs while testing for any backend errors
+# 7. Test with different user roles to verify permission-based access control
+# 8. Verify email functionality for password reset (check email server/logs)
+# 9. Test session timeout and token expiration scenarios
+# 10. Validate all input validation rules and error messages
+

@@ -1,0 +1,838 @@
+# Depot Management API Test Suite
+# Base URL: http://localhost:8000/api/depot-management/
+# Replace with your actual base URL and add authentication headers as needed
+
+### Variables
+@baseUrl = http://localhost:8000/api/v1/depot-management
+@authToken = Token 3ff9d6797f4c2b5da42170667b7b977cc97cf9e8
+
+### ================================
+### DEPOT ENDPOINTS
+### ================================
+
+### Create a new depot
+POST {{baseUrl}}/depots/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "code": "KMRL-DEPOT-01",
+    "name": "Kochi Metro Main Depot",
+    "depot_type": "MAIN",
+    "status": "OPERATIONAL",
+    "location": "Muttom, Kochi, Kerala",
+    "latitude": "9.9312",
+    "longitude": "76.2673",
+    "total_area_sqm": "15000.50",
+    "max_trainset_capacity": 20,
+    "operational_since": "2023-01-15",
+    "operating_hours_start": "05:00",
+    "operating_hours_end": "23:30",
+    "is_24_hour_operation": true,
+    "contact_person": "Rajesh Kumar",
+    "contact_phone": "+91-9876543210",
+    "contact_email": "rajesh.kumar@kmrl.com",
+    "has_maintenance_workshop": true,
+    "has_inspection_bay_line": true,
+    "has_washing_facility": true,
+    "has_fueling_station": false,
+    "has_wheel_profiling": true,
+    "has_heavy_maintenance": true
+}
+
+### Get all depots
+GET {{baseUrl}}/depots/
+Authorization: {{authToken}}
+
+### Get depot by ID (replace with actual depot ID)/291b43df-8fb2-4ccf-9b49-9d9ea2dfe002/
+Authorization: {{authToken}}
+
+### Update depot
+PUT {{baseUrl}}/depots/291b43df-8fb2-4ccf-9b49-9d9ea2dfe002/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "code": "KMRL-DEPOT-01",
+    "name": "Kochi Metro Main Depot - Updated",
+    "depot_type": "MAIN",
+    "status": "OPERATIONAL",
+    "location": "Muttom, Kochi, Kerala",
+    "max_trainset_capacity": 25
+}
+
+### Get depot summary
+GET {{baseUrl}}/depots/291b43df-8fb2-4ccf-9b49-9d9ea2dfe002/summary/
+Authorization: {{authToken}}
+
+### Get depot bay occupancy
+GET {{baseUrl}}/depots/291b43df-8fb2-4ccf-9b49-9d9ea2dfe002/bay_occupancy/
+Authorization: {{authToken}}
+
+### Get depot utilization trends
+GET {{baseUrl}}/depots/291b43df-8fb2-4ccf-9b49-9d9ea2dfe002/utilization_trends/
+Authorization: {{authToken}}
+
+### Delete depot
+DELETE {{baseUrl}}/depots/291b43df-8fb2-4ccf-9b49-9d9ea2dfe002/
+Authorization: {{authToken}}
+
+### ================================
+### TRACK ENDPOINTS
+### ================================
+
+### Create a new track
+POST {{baseUrl}}/tracks/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "depot": "41f98e8a-7176-46a2-9d38-3be595c22d93",
+    "track_number": "T-01",
+    "track_type": "STABLING",
+    "status": "ACTIVE",
+    "length_meters": "200.50",
+    "gauge_mm": 1435,
+    "max_trainsets": 2,
+    "has_third_rail": true,
+    "has_overhead_line": false,
+    "power_supply_voltage": 750,
+    "has_track_circuits": true,
+    "has_signal_system": true,
+    "has_emergency_brake": true
+}
+
+### Get all tracks
+GET {{baseUrl}}/tracks/
+Authorization: {{authToken}}
+
+### Filter tracks by depot
+GET {{baseUrl}}/tracks/?depot=291b43df-8fb2-4ccf-9b49-9d9ea2dfe002
+Authorization: {{authToken}}
+
+### Filter tracks by type
+GET {{baseUrl}}/tracks/?track_type=STABLING
+Authorization: {{authToken}}
+
+### Get track by ID
+GET {{baseUrl}}/tracks/41a88cb1-9561-4da0-95f2-0979e2307683/
+Authorization: {{authToken}}
+
+### Update track
+PATCH {{baseUrl}}/tracks/41a88cb1-9561-4da0-95f2-0979e2307683/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "status": "MAINTENANCE",
+    "max_trainsets": 3
+}
+
+### Delete track
+DELETE {{baseUrl}}/tracks/track-uuid-here/
+Authorization: {{authToken}}
+
+### ================================
+### STABLING BAY ENDPOINTS
+### ================================
+
+### Create a new stabling bay
+POST {{baseUrl}}/stabling-bays/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "depot": "41f98e8a-7176-46a2-9d38-3be595c22d93",
+    "track": "ae734fea-f828-43ac-b34b-10600b672e73",
+    "bay_number": "T01-B1",
+    "position_on_track": 1,
+    "status": "AVAILABLE",
+    "length_meters": "100.00",
+    "width_meters": "3.50",
+    "can_accommodate_trainset_length": "95.00",
+    "has_pit_access": true,
+    "has_overhead_access": true,
+    "has_power_connection": true,
+    "has_air_supply": true,
+    "has_water_supply": false,
+    "priority_level": 1,
+    "is_preferred_for_branded_trains": false,
+    "is_cleaning_bay": false
+}
+
+### Get all stabling bays
+GET {{baseUrl}}/stabling-bays/
+Authorization: {{authToken}}
+
+### Get available stabling bays
+GET {{baseUrl}}/stabling-bays/available/
+Authorization: {{authToken}}
+
+### Get occupied stabling bays
+GET {{baseUrl}}/stabling-bays/occupied/
+Authorization: {{authToken}}
+
+### Filter stabling bays by depot
+GET {{baseUrl}}/stabling-bays/?depot=291b43df-8fb2-4ccf-9b49-9d9ea2dfe002
+Authorization: {{authToken}}
+
+### Filter stabling bays by status
+GET {{baseUrl}}/stabling-bays/?status=AVAILABLE
+Authorization: {{authToken}}
+
+### Get stabling bay by ID
+GET {{baseUrl}}/stabling-bays/74513464-1041-4579-833a-770f4f7438e5/
+Authorization: {{authToken}}
+
+### Assign trainset to bay
+POST {{baseUrl}}/stabling-bays/6c1f0359-cb98-459a-aedf-e2eb7a0e2ece/assign_trainset/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "trainset_id": "07f9a7b1-a277-4e9b-9ee5-659a2843753e",
+    "expected_departure": "2024-12-20T10:30:00Z"
+}
+
+### Release trainset from bay
+POST {{baseUrl}}/stabling-bays/bay-uuid-here/release_trainset/
+Authorization: {{authToken}}
+
+### Update stabling bay
+PATCH {{baseUrl}}/stabling-bays/bay-uuid-here/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "status": "MAINTENANCE",
+    "priority_level": 2
+}
+
+### Delete stabling bay
+DELETE {{baseUrl}}/stabling-bays/bay-uuid-here/
+Authorization: {{authToken}}
+
+### ================================
+### BAY GEOMETRY ENDPOINTS
+### ================================
+
+### Create bay geometry relationship
+POST {{baseUrl}}/bay-geometries/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "depot": "291b43df-8fb2-4ccf-9b49-9d9ea2dfe002",
+    "from_bay": "74513464-1041-4579-833a-770f4f7438e5",
+    "to_bay": "to-bay-uuid-here",
+    "requires_shunting": false,
+    "movement_time_minutes": 5,
+    "movement_distance_meters": "50.25",
+    "blocks_other_movements": false,
+    "energy_cost_factor": "1.200",
+    "complexity_score": 2
+}
+
+### Get all bay geometries
+GET {{baseUrl}}/bay-geometries/
+Authorization: {{authToken}}
+
+### Get bay geometry by ID
+GET {{baseUrl}}/bay-geometries/geometry-uuid-here/
+Authorization: {{authToken}}
+
+### Update bay geometry
+PATCH {{baseUrl}}/bay-geometries/geometry-uuid-here/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "movement_time_minutes": 7,
+    "complexity_score": 3
+}
+
+### Delete bay geometry
+DELETE {{baseUrl}}/bay-geometries/geometry-uuid-here/
+Authorization: {{authToken}}
+
+### ================================
+### SHUNTING PLAN ENDPOINTS
+### ================================
+
+### Create a shunting plan
+POST {{baseUrl}}/shunting-plans/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "depot": "41f98e8a-7176-46a2-9d38-3be595c22d93",
+    "plan_name": "Morning Repositioning - Dec 20",
+    "plan_type": "DAILY",
+    "status": "DRAFT",
+    "planned_start_time": "2024-12-20T06:00:00Z",
+    "planned_end_time": "2024-12-20T08:00:00Z",
+    "total_movements": 5,
+    "estimated_duration_minutes": 120,
+    "estimated_energy_cost": "150.75",
+    "complexity_score": 3,
+    "assigned_operator": "operator-user-uuid-here",
+    "supervisor": "supervisor-user-uuid-here",
+    "notes": "Morning repositioning for peak hour service"
+}
+
+### Get all shunting plans
+GET {{baseUrl}}/shunting-plans/
+Authorization: {{authToken}}
+
+### Filter shunting plans by status
+GET {{baseUrl}}/shunting-plans/?status=APPROVED
+Authorization: {{authToken}}
+
+### Filter shunting plans by depot
+GET {{baseUrl}}/shunting-plans/?depot=291b43df-8fb2-4ccf-9b49-9d9ea2dfe002
+Authorization: {{authToken}}
+
+### Get shunting plan by ID
+GET {{baseUrl}}/shunting-plans/plan-uuid-here/
+Authorization: {{authToken}}
+
+### Approve shunting plan
+POST {{baseUrl}}/shunting-plans/plan-uuid-here/approve/
+Authorization: {{authToken}}
+
+### Start shunting plan execution
+POST {{baseUrl}}/shunting-plans/63305318-a3b9-4c47-8e23-1f38b26b26e1/start_execution/
+Authorization: {{authToken}}
+
+### Complete shunting plan execution
+POST {{baseUrl}}/shunting-plans/63305318-a3b9-4c47-8e23-1f38b26b26e1/complete_execution/
+Authorization: {{authToken}}
+
+### Get movements summary for a plan
+GET {{baseUrl}}/shunting-plans/63305318-a3b9-4c47-8e23-1f38b26b26e1/movements_summary/
+Authorization: {{authToken}}
+
+### Update shunting plan
+PATCH {{baseUrl}}/shunting-plans/63305318-a3b9-4c47-8e23-1f38b26b26e1/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "estimated_duration_minutes": 150,
+    "notes": "Updated timing estimate"
+}
+
+### Delete shunting plan
+DELETE {{baseUrl}}/shunting-plans/plan-uuid-here/
+Authorization: {{authToken}}
+
+### ================================
+### SHUNTING MOVEMENT ENDPOINTS
+### ================================
+
+### Create a shunting movement
+POST {{baseUrl}}/shunting-movements/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "shunting_plan": "e4e4f5f9-b42a-4dae-a3ae-fd1e46fdcf96",
+    "sequence_number": 1,
+    "trainset": "trainset-uuid-here",
+    "from_bay": "from-bay-uuid-here",
+    "to_bay": "to-bay-uuid-here",
+    "planned_start_time": "2024-12-20T06:00:00Z",
+    "planned_end_time": "2024-12-20T06:15:00Z",
+    "status": "PENDING",
+    "estimated_duration_minutes": 15,
+    "energy_cost": "25.50"
+}
+
+### Get all shunting movements
+GET {{baseUrl}}/shunting-movements/
+Authorization: {{authToken}}
+
+### Filter movements by plan
+GET {{baseUrl}}/shunting-movements/?shunting_plan=plan-uuid-here
+Authorization: {{authToken}}
+
+### Get movement by ID
+GET {{baseUrl}}/shunting-movements/movement-uuid-here/
+Authorization: {{authToken}}
+
+### Start a movement
+POST {{baseUrl}}/shunting-movements/movement-uuid-here/start_movement/
+Authorization: {{authToken}}
+
+### Complete a movement
+POST {{baseUrl}}/shunting-movements/movement-uuid-here/complete_movement/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "notes": "Movement completed successfully without issues"
+}
+
+### Update shunting movement
+PATCH {{baseUrl}}/shunting-movements/movement-uuid-here/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "estimated_duration_minutes": 20,
+    "execution_notes": "Slight delay due to track congestion"
+}
+
+### Delete shunting movement
+DELETE {{baseUrl}}/shunting-movements/movement-uuid-here/
+Authorization: {{authToken}}
+
+### ================================
+### CLEANING SLOT ENDPOINTS
+### ================================
+
+### Create a cleaning slot
+POST {{baseUrl}}/cleaning-slots/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "depot": "41f98e8a-7176-46a2-9d38-3be595c22d93",
+    "cleaning_bay": "6c1f0359-cb98-459a-aedf-e2eb7a0e2ece",
+    "slot_date": "2024-12-20",
+    "start_time": "09:00",
+    "end_time": "11:00",
+    "status": "AVAILABLE",
+    "cleaning_type": "STANDARD",
+    "estimated_duration_minutes": 120,
+    "assigned_team": "Team A",
+    "crew_size": 3,
+    "requires_special_equipment": false,
+    "equipment_list": ["pressure_washer", "vacuum_cleaner", "cleaning_supplies"],
+    "estimated_cost": "200.00"
+}
+
+### Get all cleaning slots
+GET {{baseUrl}}/cleaning-slots/
+Authorization: {{authToken}}
+
+### Get available cleaning slots
+GET {{baseUrl}}/cleaning-slots/available_slots/
+Authorization: {{authToken}}
+
+### Get today's cleaning schedule
+GET {{baseUrl}}/cleaning-slots/today_schedule/
+Authorization: {{authToken}}
+
+### Filter cleaning slots by date
+GET {{baseUrl}}/cleaning-slots/?slot_date=2024-12-20
+Authorization: {{authToken}}
+
+### Filter cleaning slots by status
+GET {{baseUrl}}/cleaning-slots/?status=BOOKED
+Authorization: {{authToken}}
+
+### Get cleaning slot by ID
+GET {{baseUrl}}/cleaning-slots/slot-uuid-here/
+Authorization: {{authToken}}
+
+### Book a cleaning slot
+POST {{baseUrl}}/cleaning-slots/slot-uuid-here/book_slot/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "trainset_id": "trainset-uuid-here",
+    "team_leader_id": "user-uuid-here"
+}
+
+### Start cleaning operation
+POST {{baseUrl}}/cleaning-slots/slot-uuid-here/start_cleaning/
+Authorization: {{authToken}}
+
+### Complete cleaning operation
+POST {{baseUrl}}/cleaning-slots/slot-uuid-here/complete_cleaning/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "quality_score": 8.5,
+    "notes": "Cleaning completed successfully. Minor scratches observed on exterior."
+}
+
+### Update cleaning slot
+PATCH {{baseUrl}}/cleaning-slots/slot-uuid-here/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "estimated_duration_minutes": 150,
+    "crew_size": 4
+}
+
+### Delete cleaning slot
+DELETE {{baseUrl}}/cleaning-slots/slot-uuid-here/
+Authorization: {{authToken}}
+
+### ================================
+### DEPOT UTILIZATION ENDPOINTS
+### ================================
+
+### Create utilization record
+POST {{baseUrl}}/utilization/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "depot": "41f98e8a-7176-46a2-9d38-3be595c22d93",
+    "date": "2024-12-20",
+    "shift": "MORNING",
+    "total_stabling_capacity": 20,
+    "occupied_stabling_bays": 15,
+    "available_stabling_bays": 4,
+    "blocked_stabling_bays": 1,
+    "total_arrivals": 8,
+    "total_departures": 6,
+    "shunting_movements": 12,
+    "scheduled_maintenance_count": 2,
+    "unscheduled_maintenance_count": 1,
+    "cleaning_operations": 3,
+    "average_turnaround_time_minutes": "45.50",
+    "energy_consumption_kwh": "2500.75",
+    "water_consumption_liters": "1200.25",
+    "staff_on_duty": 25,
+    "overtime_hours": "8.5",
+    "safety_incidents": 0,
+    "equipment_failures": 0,
+    "operational_delays_minutes": 15,
+    "operational_cost": "15000.00",
+    "maintenance_cost": "5000.00",
+    "cleaning_cost": "800.00"
+}
+
+### Get all utilization records
+GET {{baseUrl}}/utilization/
+Authorization: {{authToken}}
+
+### Filter utilization by depot
+GET {{baseUrl}}/utilization/?depot=291b43df-8fb2-4ccf-9b49-9d9ea2dfe002
+Authorization: {{authToken}}
+
+### Filter utilization by date range
+GET {{baseUrl}}/utilization/?date__gte=2024-12-01&date__lte=2024-12-20
+Authorization: {{authToken}}
+
+### Get utilization record by ID
+GET {{baseUrl}}/utilization/utilization-uuid-here/
+Authorization: {{authToken}}
+
+### Get performance summary
+GET {{baseUrl}}/utilization/performance_summary/?days=30
+Authorization: {{authToken}}
+
+### Update utilization record
+PATCH {{baseUrl}}/utilization/utilization-uuid-here/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "total_arrivals": 9,
+    "operational_delays_minutes": 10
+}
+
+### Delete utilization record
+DELETE {{baseUrl}}/utilization/utilization-uuid-here/
+Authorization: {{authToken}}
+
+### ================================
+### DEPOT EVENT ENDPOINTS
+### ================================
+
+### Create a depot event
+POST {{baseUrl}}/events/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "depot": "41f98e8a-7176-46a2-9d38-3be595c22d93",
+    "event_type": "ARRIVAL",
+    "severity": "LOW",
+    "title": "Train T-001 Arrival",
+    "description": "Regular scheduled arrival of trainset T-001 from Line 1 service",
+    "trainset": "31fabb41-ab2d-4ea5-a617-cd256c764dab",
+    "stabling_bay": "74513464-1041-4579-833a-770f4f7438e5",
+    "event_datetime": "2024-12-20T08:30:00Z",
+    "duration_minutes": 5,
+    "affected_operations": ["stabling"],
+    "estimated_cost_impact": "0.00",
+    "service_impact": "NONE",
+    "is_resolved": true,
+    "external_reference": "OP-20241220-001"
+}
+
+### Get all depot events
+GET {{baseUrl}}/events/
+Authorization: {{authToken}}
+
+### Get active incidents
+GET {{baseUrl}}/events/active_incidents/
+Authorization: {{authToken}}
+
+### Filter events by depot
+GET {{baseUrl}}/events/?depot=291b43df-8fb2-4ccf-9b49-9d9ea2dfe002
+Authorization: {{authToken}}
+
+### Filter events by type
+GET {{baseUrl}}/events/?event_type=EMERGENCY
+Authorization: {{authToken}}
+
+### Filter events by severity
+GET {{baseUrl}}/events/?severity=HIGH
+Authorization: {{authToken}}
+
+### Filter events by date range
+GET {{baseUrl}}/events/?event_datetime__date__gte=2024-12-01&event_datetime__date__lte=2024-12-20
+Authorization: {{authToken}}
+
+### Get event by ID
+GET {{baseUrl}}/events/event-uuid-here/
+Authorization: {{authToken}}
+
+### Resolve an event
+POST {{baseUrl}}/events/event-uuid-here/resolve_event/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "notes": "Issue resolved by maintenance team. Equipment back to normal operation."
+}
+
+### Update depot event
+PATCH {{baseUrl}}/events/event-uuid-here/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "severity": "MEDIUM",
+    "follow_up_required": true,
+    "follow_up_notes": "Schedule follow-up inspection in 24 hours"
+}
+
+### Delete depot event
+DELETE {{baseUrl}}/events/event-uuid-here/
+Authorization: {{authToken}}
+
+### ================================
+### DEPOT EQUIPMENT ENDPOINTS
+### ================================
+
+### Create depot equipment
+POST {{baseUrl}}/equipment/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "depot": "291b43df-8fb2-4ccf-9b49-9d9ea2dfe002",
+    "equipment_id": "EQ-CRANE-001",
+    "name": "Main Workshop Overhead Crane",
+    "equipment_type": "CRANE",
+    "manufacturer": "Konecranes",
+    "model_number": "CXT-10T",
+    "serial_number": "KC2023001",
+    "location_description": "Main Workshop Bay 1",
+    "track": "41a88cb1-9561-4da0-95f2-0979e2307683",
+    "status": "OPERATIONAL",
+    "condition_score": 95,
+    "specifications": {
+        "capacity": "10 tonnes",
+        "span": "20 meters",
+        "lift_height": "8 meters"
+    },
+    "capacity_rating": "10T @ 20m span",
+    "power_requirements": "415V, 3-phase, 50Hz",
+    "safety_rating": "SIL-2",
+    "installation_date": "2023-01-15",
+    "last_maintenance_date": "2024-11-15",
+    "next_maintenance_due": "2025-02-15",
+    "maintenance_interval_days": 90,
+    "operating_hours": "1250.5",
+    "cycles_completed": 2500,
+    "failure_count": 1,
+    "purchase_cost": "250000.00",
+    "annual_maintenance_cost": "15000.00",
+    "replacement_cost_estimate": "300000.00",
+    "operator_assigned": "operator-user-uuid-here",
+    "maintenance_contact": "maintenance-user-uuid-here",
+    "warranty_expiry": "2026-01-15",
+    "safety_instructions": "Always ensure proper lifting procedures and load limits"
+}
+
+### Get all depot equipment
+GET {{baseUrl}}/equipment/
+Authorization: {{authToken}}
+
+### Get equipment due for maintenance
+GET {{baseUrl}}/equipment/maintenance_due/?days=30
+Authorization: {{authToken}}
+
+### Get equipment status summary
+GET {{baseUrl}}/equipment/equipment_status_summary/
+Authorization: {{authToken}}
+
+### Get critical equipment
+GET {{baseUrl}}/equipment/critical_equipment/
+Authorization: {{authToken}}
+
+### Filter equipment by depot
+GET {{baseUrl}}/equipment/?depot=291b43df-8fb2-4ccf-9b49-9d9ea2dfe002
+Authorization: {{authToken}}
+
+### Filter equipment by type
+GET {{baseUrl}}/equipment/?equipment_type=CRANE
+Authorization: {{authToken}}
+
+### Filter equipment by status
+GET {{baseUrl}}/equipment/?status=MAINTENANCE
+Authorization: {{authToken}}
+
+### Search equipment
+GET {{baseUrl}}/equipment/?search=crane
+Authorization: {{authToken}}
+
+### Get equipment by ID
+GET {{baseUrl}}/equipment/equipment-uuid-here/
+Authorization: {{authToken}}
+
+### Update depot equipment
+PATCH {{baseUrl}}/equipment/equipment-uuid-here/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "status": "MAINTENANCE",
+    "condition_score": 90,
+    "operating_hours": "1275.5",
+    "cycles_completed": 2550,
+    "last_maintenance_date": "2024-12-20"
+}
+
+### Delete depot equipment
+DELETE {{baseUrl}}/equipment/equipment-uuid-here/
+Authorization: {{authToken}}
+
+### ================================
+### SEARCH AND FILTERING EXAMPLES
+### ================================
+
+### Search depots by name or code
+GET {{baseUrl}}/depots/?search=KMRL
+Authorization: {{authToken}}
+
+### Order depots by capacity (descending)
+GET {{baseUrl}}/depots/?ordering=-max_trainset_capacity
+Authorization: {{authToken}}
+
+### Filter tracks by multiple criteria
+GET {{baseUrl}}/tracks/?depot=291b43df-8fb2-4ccf-9b49-9d9ea2dfe002&track_type=STABLING&status=ACTIVE
+Authorization: {{authToken}}
+
+### Complex filtering for stabling bays
+GET {{baseUrl}}/stabling-bays/?depot=291b43df-8fb2-4ccf-9b49-9d9ea2dfe002&status=AVAILABLE&priority_level__lte=2&is_cleaning_bay=false
+Authorization: {{authToken}}
+
+### Filter cleaning slots by date range and type
+GET {{baseUrl}}/cleaning-slots/?slot_date__gte=2024-12-01&slot_date__lte=2024-12-31&cleaning_type=STANDARD
+Authorization: {{authToken}}
+
+### Filter events by multiple criteria
+GET {{baseUrl}}/events/?depot=291b43df-8fb2-4ccf-9b49-9d9ea2dfe002&severity__in=HIGH,CRITICAL&is_resolved=false
+Authorization: {{authToken}}
+
+### Search equipment with ordering
+GET {{baseUrl}}/equipment/?search=crane&ordering=condition_score
+Authorization: {{authToken}}
+
+### ================================
+### PAGINATION EXAMPLES
+### ================================
+
+### Get first page of depots (default page size)
+GET {{baseUrl}}/depots/?page=1
+Authorization: {{authToken}}
+
+### Get specific page with custom page size
+GET {{baseUrl}}/events/?page=2&page_size=50
+Authorization: {{authToken}}
+
+### ================================
+### ERROR TESTING SCENARIOS
+### ================================
+
+### Test invalid depot creation (missing required fields)
+POST {{baseUrl}}/depots/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "name": "Incomplete Depot"
+}
+
+### Test invalid bay assignment (non-existent trainset)
+POST {{baseUrl}}/stabling-bays/bay-uuid-here/assign_trainset/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "trainset_id": "invalid-uuid",
+    "expected_departure": "2024-12-20T10:30:00Z"
+}
+
+### Test unauthorized access (remove Authorization header)
+GET {{baseUrl}}/depots/
+
+### Test invalid UUID format
+GET {{baseUrl}}/depots/invalid-uuid-format/
+Authorization: {{authToken}}
+
+### Test invalid filter values
+GET {{baseUrl}}/tracks/?track_type=INVALID_TYPE
+Authorization: {{authToken}}
+
+### ================================
+### BULK OPERATIONS (if implemented)
+### ================================
+
+### Example of creating multiple records in sequence
+### (Useful for setting up test data)
+
+### Create second depot
+POST {{baseUrl}}/depots/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "code": "KMRL-DEPOT-02",
+    "name": "Kochi Metro Satellite Depot",
+    "depot_type": "SATELLITE",
+    "status": "PLANNED",
+    "location": "Aluva, Kochi, Kerala",
+    "max_trainset_capacity": 10,
+    "operational_since": "2027-01-01"
+}
+
+### Create multiple tracks for the same depot
+POST {{baseUrl}}/tracks/
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+    "depot": "291b43df-8fb2-4ccf-9b49-9d9ea2dfe002",
+    "track_number": "T-02",
+    "track_type": "MAINTENANCE",
+    "length_meters": "150.00",
+    "max_trainsets": 1
+}
+
+### ================================
+### END OF TEST SUITE
+### ================================

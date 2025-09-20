@@ -1,0 +1,791 @@
+# KMRL Train Induction System - Fitness Certificates API Tests
+# Replace {{baseUrl}} with your actual base URL (e.g., http:/localhost:8000)
+# Replace {{token}} with your actual authentication token
+
+@baseUrl = http://localhost:8000/api/v1/fitness-certificate
+@token = 3ff9d6797f4c2b5da42170667b7b977cc97cf9e8
+
+###
+# ===========================================
+# CERTIFICATE CATEGORIES ENDPOINTS
+# ===========================================
+
+### Get all certificate categories
+GET {{baseUrl}}/categories/
+Authorization: Token {{token}}
+
+### Get certificate categories with filters
+GET {{baseUrl}}/categories/?category_type=ROLLING_STOCK&is_mandatory=true
+Authorization: Token {{token}}
+
+### Search certificate categories
+GET {{baseUrl}}/categories/?search=rolling
+Authorization: Token {{token}}
+
+### Get specific certificate category
+GET {{baseUrl}}/categories/1/
+Authorization: Token {{token}}
+
+### Create new certificate category
+POST {{baseUrl}}/categories/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "name": "Test Rolling Stock Category",
+    "code": "TRS001",
+    "category_type": "ROLLING_STOCK",
+    "description": "Test category for rolling stock certificates",
+    "issuing_department": "7b11125c-fea5-4c37-99f6-662553eb544c",
+    "default_validity_days": 365,
+    "warning_days_before_expiry": 30,
+    "is_mandatory": true,
+    "regulatory_reference": "RS-REG-2023-01",
+    "compliance_standard": "IEC 62278",
+    "priority_level": 1,
+    "requires_pre_inspection": true
+}
+
+### Update certificate category
+PUT {{baseUrl}}/categories/1/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "name": "Updated Rolling Stock Category",
+    "code": "URS001",
+    "category_type": "ROLLING_STOCK",
+    "description": "Updated description",
+    "issuing_department": 1,
+    "default_validity_days": 365,
+    "warning_days_before_expiry": 30,
+    "is_mandatory": true,
+    "regulatory_reference": "RS-REG-2023-01",
+    "compliance_standard": "IEC 62278",
+    "priority_level": 1,
+    "requires_pre_inspection": true
+}
+
+### Partial update certificate category
+PATCH {{baseUrl}}/categories/1/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "description": "Partially updated description"
+}
+
+### Delete certificate category
+DELETE {{baseUrl}}/categories/1/
+Authorization: Token {{token}}
+
+### Get certificate types for a category
+GET {{baseUrl}}/categories/1/certificate_types/
+Authorization: Token {{token}}
+
+### Get categories grouped by department
+GET {{baseUrl}}/categories/by_department/
+Authorization: Token {{token}}
+
+###
+# ===========================================
+# CERTIFICATE TYPES ENDPOINTS
+# ===========================================
+
+### Get all certificate types
+GET {{baseUrl}}/types/
+Authorization: Token {{token}}
+
+### Get certificate types with filters
+GET {{baseUrl}}/types/?category=1&inspection_level=DETAILED
+Authorization: Token {{token}}
+
+### Search certificate types
+GET {{baseUrl}}/types/?search=brake
+Authorization: Token {{token}}
+
+### Get specific certificate type
+GET {{baseUrl}}/types/1/
+Authorization: Token {{token}}
+
+### Create new certificate type
+POST {{baseUrl}}/types/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "category": "174ba62e-8f71-4fc7-be9b-a0fbdf021f5e",
+    "name": "Brake System Certificate",
+    "code": "BSC001",
+    "description": "Certificate for brake system compliance",
+    "inspection_level": "DETAILED",
+    "inspection_checklist": [
+        "Brake pad condition",
+        "Hydraulic system pressure",
+        "Emergency brake functionality"
+    ],
+    "validity_period_days": 365,
+    "grace_period_days": 7,
+    "renewal_period_days": 30,
+    "requires_static_testing": true,
+    "requires_dynamic_testing": true,
+    "requires_load_testing": false,
+    "requires_environmental_testing": false,
+    "estimated_inspection_hours": "4.50",
+    "inspection_cost": "5000.00",
+    "requires_specialized_equipment": true,
+    "equipment_required": ["Brake force tester", "Pressure gauge"],
+    "applicable_components": ["Brake discs", "Brake pads", "Hydraulic lines"],
+    "applicable_systems": ["Braking system", "Safety system"],
+    "priority_level": 1
+}
+
+### Update certificate type
+PUT {{baseUrl}}/types/1/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "category": 1,
+    "name": "Updated Brake System Certificate",
+    "code": "UBSC001",
+    "description": "Updated certificate for brake system compliance",
+    "inspection_level": "COMPREHENSIVE",
+    "validity_period_days": 365,
+    "grace_period_days": 7,
+    "renewal_period_days": 30,
+    "requires_static_testing": true,
+    "requires_dynamic_testing": true,
+    "estimated_inspection_hours": "5.00",
+    "inspection_cost": "5500.00",
+    "priority_level": 1
+}
+
+### Get simplified certificate types for dropdowns
+GET {{baseUrl}}/types/simple/
+Authorization: Token {{token}}
+
+### Get active certificates for a type
+GET {{baseUrl}}/types/1/active_certificates/
+Authorization: Token {{token}}
+
+### Get statistics for a certificate type
+GET {{baseUrl}}/types/1/statistics/
+Authorization: Token {{token}}
+
+###
+# ===========================================
+# FITNESS CERTIFICATES ENDPOINTS
+# ===========================================
+
+### Get all fitness certificates
+GET {{baseUrl}}/certificates/
+Authorization: Token {{token}}
+
+### Get certificates after applying filters
+GET {{baseUrl}}/certificates/?status=ISSUED&compliance_status=COMPLIANT
+Authorization: Token {{token}}
+
+### Get certificates with date range filter
+GET {{baseUrl}}/certificates/?date_from=2024-01-01&date_to=2024-12-31
+Authorization: Token {{token}}
+
+### Get certificates expiring soon
+GET {{baseUrl}}/certificates/?expiry_status=expiring_soon
+Authorization: Token {{token}}
+
+### Search certificates
+GET {{baseUrl}}/certificates/?search=RSC-2024
+Authorization: Token {{token}}
+
+### Get specific certificate
+GET {{baseUrl}}/certificates/33f13954-627a-42d6-a51e-907106d97061/
+Authorization: Token {{token}}
+
+### Create new certificate
+POST {{baseUrl}}/certificates/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "certificate_type": "6305172b-f2f4-4b80-a27c-58e2752460b2",
+    "trainset": "07f9a7b1-a277-4e9b-9ee5-659a2843753e",
+    "expiry_date": "2026-01-15",
+    "inspection_date": "2024-01-10",
+    "inspection_duration_hours": "4.50",
+    "inspection_location": "Depot A - Bay 1",
+    "inspector": "f3b82934-1895-4b1f-8d4d-c3ff9ec584e7",
+    "test_results": {
+        "brake_force": "98%",
+        "stopping_distance": "45m",
+        "response_time": "1.2s"
+    },
+    "compliance_score": "95.50",
+    "conditions": "Monthly brake inspection required",
+    "operational_limitations": ["Max speed 80 km/h in wet conditions"],
+    "inspection_cost": "5000.00",
+    "certification_fee": "500.00"
+}
+
+### Update certificate
+PUT {{baseUrl}}/certificates/1/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "certificate_type": 1,
+    "trainset": 1,
+    "expiry_date": "2025-02-15",
+    "inspection_date": "2024-01-10",
+    "inspection_duration_hours": "4.50",
+    "inspection_location": "Depot A - Bay 1",
+    "inspector": 2,
+    "compliance_score": "96.00",
+    "inspection_cost": "5000.00",
+    "certification_fee": "500.00"
+}
+
+### Issue certificate
+POST {{baseUrl}}/certificates/33f13954-627a-42d6-a51e-907106d97061/issue/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "inspection_data": {
+        "test_results": {
+            "brake_force": "98%",
+            "stopping_distance": "45m",
+            "response_time": "1.2s"
+        },
+        "compliance_score": 95.5,
+        "defects_found": [],
+        "corrective_actions": [],
+        "conditions": "Monthly brake inspection required",
+        "limitations": ["Max speed 80 km/h in wet conditions"]
+    }
+}
+
+### Suspend certificate
+POST {{baseUrl}}/certificates/1/suspend/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "reason": "Safety defect identified during routine inspection"
+}
+
+### Revoke certificate
+POST {{baseUrl}}/certificates/1/revoke/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "reason": "Major safety violation - immediate revocation required"
+}
+
+### Get certificate history
+GET {{baseUrl}}/certificates/fc2eb721-c37e-4dbf-a06a-6e3a1ead425a/history/
+Authorization: Token {{token}}
+
+### Get certificates expiring soon (custom days)
+GET {{baseUrl}}/certificates/expiring_soon/?days=45
+Authorization: Token {{token}}
+
+### Get expired certificates
+GET {{baseUrl}}/certificates/expired/
+Authorization: Token {{token}}
+
+### Validate certificate
+POST {{baseUrl}}/certificates/validate_certificate/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "certificate_number": "BSC001-2024-0001",
+    "trainset_number": "T001",
+    "validation_date": "2024-01-15"
+}
+
+### Get dashboard summary
+GET {{baseUrl}}/certificates/dashboard_summary/
+Authorization: Token {{token}}
+
+###
+# ===========================================
+# INSPECTION SCHEDULES ENDPOINTS
+# ===========================================
+
+### Get all inspection schedules
+GET {{baseUrl}}/inspections/
+Authorization: Token {{token}}
+
+### Get schedules with filters
+GET {{baseUrl}}/inspections/?status=SCHEDULED&inspection_type=NEW
+Authorization: Token {{token}}
+
+### Search schedules
+GET {{baseUrl}}/inspections/?search=INSP-2024
+Authorization: Token {{token}}
+
+### Get specific schedule
+GET {{baseUrl}}/inspections/1/
+Authorization: Token {{token}}
+
+### Create new inspection schedule
+POST {{baseUrl}}/inspections/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "trainset": "07f9a7b1-a277-4e9b-9ee5-659a2843753e",
+    "certificate_types": ["6305172b-f2f4-4b80-a27c-58e2752460b2"],
+    "inspection_type": "NEW",
+    "scheduled_date": "2024-02-15",
+    "scheduled_time": "09:00:00",
+    "estimated_duration_hours": "6.00",
+    "inspection_location": "Depot A - Inspection Bay 1",
+    "depot": "41f98e8a-7176-46a2-9d38-3be595c22d93",
+    "inspection_bay": "6c1f0359-cb98-459a-aedf-e2eb7a0e2ece",
+    "lead_inspector": "73a0bf93-882c-4568-a4e4-0e9e3d4f9953",
+    "prerequisite_certificates": [],
+    "prerequisite_maintenance": ["Brake pad replacement", "Hydraulic fluid check"],
+    "estimated_cost": "8000.00"
+}
+
+### Update inspection schedule
+PUT {{baseUrl}}/inspections/1/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "trainset": 1,
+    "certificate_types": [1, 2],
+    "inspection_type": "RENEWAL",
+    "scheduled_date": "2024-02-20",
+    "scheduled_time": "10:00:00",
+    "estimated_duration_hours": "5.00",
+    "inspection_location": "Depot B - Inspection Bay 2",
+    "depot": 2,
+    "lead_inspector": 3,
+    "estimated_cost": "7000.00"
+}
+
+### Start inspection
+POST {{baseUrl}}/inspections/1/start/
+Authorization: Token {{token}}
+
+### Complete inspection
+POST {{baseUrl}}/inspections/1/complete/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "results": {
+        "test_results": {
+            "brake_force": "97%",
+            "stopping_distance": "46m",
+            "response_time": "1.3s"
+        },
+        "defects": [
+            {
+                "category": "Minor",
+                "description": "Brake pad wear indicator needs replacement",
+                "severity": "LOW",
+                "corrective_action": "Replace wear indicator"
+            }
+        ],
+        "recommendations": "Schedule follow-up inspection in 3 months",
+        "overall_result": "PASS_WITH_CONDITIONS"
+    }
+}
+
+### Cancel inspection
+POST {{baseUrl}}/inspections/1/cancel/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "reason": "Trainset unavailable due to emergency maintenance"
+}
+
+### Get calendar view of inspections
+GET {{baseUrl}}/inspections/calendar/?start_date=2024-02-01&end_date=2024-02-29
+Authorization: Token {{token}}
+
+### Get inspection capacity for a date
+GET {{baseUrl}}/inspections/capacity/?date=2024-02-15
+Authorization: Token {{token}}
+
+###
+# ===========================================
+# CERTIFICATE RENEWALS ENDPOINTS
+# ===========================================
+
+### Get all renewals
+GET {{baseUrl}}/renewals/
+Authorization: Token {{token}}
+
+### Get renewals with filters
+GET {{baseUrl}}/renewals/?renewal_status=INITIATED
+Authorization: Token {{token}}
+
+### Search renewals
+GET {{baseUrl}}/renewals/?search=BSC001-2024
+Authorization: Token {{token}}
+
+### Get specific renewal
+GET {{baseUrl}}/renewals/1/
+Authorization: Token {{token}}
+
+### Create new renewal
+POST {{baseUrl}}/renewals/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "original_certificate": "fc2eb721-c37e-4dbf-a06a-6e3a1ead425a",
+    "initiated_by": ""
+    "requires_full_inspection": true,
+    "requires_documentation_review": true,
+    "requires_performance_testing": false,
+    "renewal_fee": "1000.00",
+    "inspection_cost": "5000.00",
+    "notes": "Standard renewal process",
+    "conditions_for_renewal": "Complete brake system inspection required"
+}
+
+### Approve renewal
+POST {{baseUrl}}/renewals/1/approve/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "new_expiry_date": "2025-12-31"
+}
+
+### Reject renewal
+POST {{baseUrl}}/renewals/1/reject/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "reason": "Failed safety inspection - critical defects found"
+}
+
+### Get pending renewals
+GET {{baseUrl}}/renewals/pending/
+Authorization: Token {{token}}
+
+###
+# ===========================================
+# CERTIFICATE COMPLIANCE ENDPOINTS
+# ===========================================
+
+### Get all compliance records
+GET {{baseUrl}}/compliance/
+Authorization: Token {{token}}
+
+### Get compliance with filters
+GET {{baseUrl}}/compliance/?overall_compliance=FULL&eligible_for_revenue_service=true
+Authorization: Token {{token}}
+
+### Get specific compliance record
+GET {{baseUrl}}/compliance/1/
+Authorization: Token {{token}}
+
+### Update compliance status
+POST {{baseUrl}}/compliance/1/update_status/
+Authorization: Token {{token}}
+
+### Get compliance summary
+GET {{baseUrl}}/compliance/summary/
+Authorization: Token {{token}}
+
+### Get high-risk compliance cases
+GET {{baseUrl}}/compliance/high_risk/
+Authorization: Token {{token}}
+
+###
+# ===========================================
+# NOTIFICATIONS ENDPOINTS
+# ===========================================
+
+### Get all notifications
+GET {{baseUrl}}/notifications/
+Authorization: Token {{token}}
+
+### Get notifications with filters
+GET {{baseUrl}}/notifications/?notification_type=EXPIRY_WARNING&delivery_status=SENT
+Authorization: Token {{token}}
+
+### Get specific notification
+GET {{baseUrl}}/notifications/1/
+Authorization: Token {{token}}
+
+### Create notification
+POST {{baseUrl}}/notifications/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "notification_type": "EXPIRY_WARNING",
+    "title": "Certificate Expiring Soon",
+    "message": "Certificate BSC001-2024-0001 will expire in 30 days",
+    "certificate": 1,
+    "trainset": 1,
+    "recipient_users": [2, 3],
+    "recipient_departments": [1],
+    "channel": "EMAIL",
+    "priority": "HIGH",
+    "requires_response": false
+}
+
+### Mark notification as delivered
+POST {{baseUrl}}/notifications/1/mark_delivered/
+Authorization: Token {{token}}
+
+### Mark notification as read
+POST {{baseUrl}}/notifications/1/mark_read/
+Authorization: Token {{token}}
+
+### Get unread notifications
+GET {{baseUrl}}/notifications/unread/
+Authorization: Token {{token}}
+
+###
+# ===========================================
+# CERTIFICATE TEMPLATES ENDPOINTS
+# ===========================================
+
+### Get all templates
+GET {{baseUrl}}/templates/
+Authorization: Token {{token}}
+
+### Get templates with filters
+GET {{baseUrl}}/templates/?certificate_type=1&is_active=true
+Authorization: Token {{token}}
+
+### Search templates
+GET {{baseUrl}}/templates/?search=brake
+Authorization: Token {{token}}
+
+### Get specific template
+GET {{baseUrl}}/templates/1/
+Authorization: Token {{token}}
+
+### Create new template
+POST {{baseUrl}}/templates/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "certificate_type": 1,
+    "template_name": "Standard Brake Certificate Template",
+    "version": "1.0",
+    "header_content": "KMRL FITNESS CERTIFICATE",
+    "body_template": "This is to certify that trainset {{trainset_number}} has been inspected for {{certificate_type}} compliance...",
+    "footer_content": "This certificate is valid until {{expiry_date}}",
+    "page_size": "A4",
+    "orientation": "PORTRAIT",
+    "font_family": "Arial",
+    "font_size": 12,
+    "logo_url": "https:/example.com/logo.png",
+    "watermark_text": "KMRL OFFICIAL",
+    "color_scheme": {
+        "primary": "#003366",
+        "secondary": "#666666",
+        "accent": "#0066CC"
+    },
+    "includes_qr_code": true,
+    "qr_code_position": "bottom-right",
+    "digital_signature_required": true
+}
+
+### Generate certificate from template
+POST {{baseUrl}}/templates/1/generate_certificate/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "certificate_id": 1
+}
+
+###
+# ===========================================
+# CUSTOM API ENDPOINTS
+# ===========================================
+
+### Get trainset certificate status
+GET {{baseUrl}}/trainset-status/
+Authorization: Token {{token}}
+
+### Get specific trainset certificate status
+GET {{baseUrl}}/trainset-status/?trainset_id=1
+Authorization: Token {{token}}
+
+### Get certificate expiry alerts
+GET {{baseUrl}}/expiry-alerts/
+Authorization: Token {{token}}
+
+### Get expiry alerts with specific type and days
+GET {{baseUrl}}/expiry-alerts/?type=EXPIRING_SOON&days=60
+Authorization: Token {{token}}
+
+### Get expired certificate alerts
+GET {{baseUrl}}/expiry-alerts/?type=EXPIRED
+Authorization: Token {{token}}
+
+### Get renewal due alerts
+GET {{baseUrl}}/expiry-alerts/?type=RENEWAL_DUE
+Authorization: Token {{token}}
+
+### Get certificate analytics
+GET {{baseUrl}}/analytics/
+Authorization: Token {{token}}
+
+### Get analytics with date range
+GET {{baseUrl}}/analytics/?start_date=2024-01-01&end_date=2024-12-31
+Authorization: Token {{token}}
+
+### Bulk suspend certificates
+POST {{baseUrl}}/bulk-operations/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "operation": "bulk_suspend",
+    "certificate_ids": [1, 2, 3],
+    "reason": "Safety audit findings require immediate suspension"
+}
+
+### Bulk renew certificates
+POST {{baseUrl}}/bulk-operations/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "operation": "bulk_renew",
+    "certificate_ids": [4, 5, 6]
+}
+
+### Bulk export certificates
+POST {{baseUrl}}/bulk-operations/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "operation": "bulk_export",
+    "certificate_ids": [1, 2, 3, 4, 5]
+}
+
+### Generate summary report
+GET {{baseUrl}}/reports/?type=summary
+Authorization: Token {{token}}
+
+### Generate summary report with date range
+GET {{baseUrl}}/reports/?type=summary&start_date=2024-01-01&end_date=2024-12-31
+Authorization: Token {{token}}
+
+### Generate expiry report
+GET {{baseUrl}}/reports/?type=expiry
+Authorization: Token {{token}}
+
+### Generate compliance report
+GET {{baseUrl}}/reports/?type=compliance
+Authorization: Token {{token}}
+
+### Generate cost report
+GET {{baseUrl}}/reports/?type=cost
+Authorization: Token {{token}}
+
+### Generate report in CSV format
+GET {{baseUrl}}/reports/?type=summary&format=csv
+Authorization: Token {{token}}
+
+### Generate report in PDF format
+GET {{baseUrl}}/reports/?type=summary&format=pdf
+Authorization: Token {{token}}
+
+###
+# ===========================================
+# PAGINATION AND ORDERING TESTS
+# ===========================================
+
+### Get certificates with pagination
+GET {{baseUrl}}/certificates/?page=1&page_size=10
+Authorization: Token {{token}}
+
+### Get certificates with ordering
+GET {{baseUrl}}/certificates/?ordering=-issue_date
+Authorization: Token {{token}}
+
+### Get certificates with multiple orderings
+GET {{baseUrl}}/certificates/?ordering=expiry_date,compliance_score
+Authorization: Token {{token}}
+
+###
+# ===========================================
+# ERROR HANDLING TESTS
+# ===========================================
+
+### Test invalid certificate ID
+GET {{baseUrl}}/certificates/99999/
+Authorization: Token {{token}}
+
+### Test invalid filter values
+GET {{baseUrl}}/certificates/?status=INVALID_STATUS
+Authorization: Token {{token}}
+
+### Test unauthorized access (remove or use invalid token)
+GET {{baseUrl}}/certificates/
+Authorization: Token invalid_token
+
+### Test invalid JSON in POST request
+POST {{baseUrl}}/certificates/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "invalid_field": "invalid_value",
+    "missing_required_fields": true
+}
+
+### Test validation errors
+POST {{baseUrl}}/certificates/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "certificate_type": "invalid_id",
+    "trainset": "invalid_id", 
+    "expiry_date": "2023-01-01"
+}
+
+###
+# ===========================================
+# PERFORMANCE TESTING HELPERS
+# ===========================================
+
+### Get large dataset with minimal fields
+GET {{baseUrl}}/certificates/?page_size=100&fields=id,certificate_number,status
+Authorization: Token {{token}}
+
+### Get certificates with related data (test N+1 queries)
+GET {{baseUrl}}/certificates/?page_size=50
+Authorization: Token {{token}}
+
+### Test complex filtering
+GET {{baseUrl}}/certificates/?status=ISSUED&compliance_status=COMPLIANT&certificate_type__category__category_type=ROLLING_STOCK&expiry_date__gte=2024-01-01
+Authorization: Token {{token}}
+
+###
+# ===========================================
+# END OF TEST FILE
+# ===========================================
+
+# Notes:
+# 1. Replace {{baseUrl}} and {{token}} with actual values
+# 2. Ensure you have valid IDs for foreign key relationships
+# 3. Some endpoints may require specific permissions
+# 4. Test data should exist in your database for GET requests to return results
+# 5. For production testing, use appropriate test data and cleanup procedures
